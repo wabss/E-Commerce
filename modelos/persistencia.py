@@ -4,14 +4,12 @@ import os
 
 CARPETA = "datos"
 
-
 def guardar(nombre_archivo, objetos):
     """Guarda una lista de objetos en datos/<nombre_archivo>."""
     os.makedirs(CARPETA, exist_ok=True)
     with open(os.path.join(CARPETA, nombre_archivo), "w", encoding="utf-8") as archivo:
         json.dump([objeto.a_diccionario() for objeto in objetos], archivo,
                   indent=4, ensure_ascii=False)
-
 
 def cargar(nombre_archivo, clase, productos=None):
     """Lee datos/<nombre_archivo> y devuelve una lista de objetos de esa clase.

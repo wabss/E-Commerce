@@ -1,13 +1,11 @@
 """Modulo de la clase Producto"""
 
-
 class Producto:
     """Algo que se vende en la tienda."""
     def __init__(self, id_producto, nombre, precio):
         self.id = id_producto
         self.nombre = nombre
         self.precio = float(precio)
-
 
     def a_diccionario(self):
         """Datos del producto listos para guardar en JSON."""

@@ -1,14 +1,14 @@
 """Modulo de la clase Cliente"""
 from modelos.usuario import Usuario
 
-
 class Cliente(Usuario):
     """Usuario que compra: tiene una direccion y un carrito."""
 
     def __init__(self, id_usuario, nombre_usuario, direccion, saldo=0.0):
         super().__init__(id_usuario, nombre_usuario, saldo)
         self.direccion = direccion
-        self.carrito = {}  
+        self.carrito = {}
+
     def rol(self):
         """Tipo de usuario."""
         return "cliente"
@@ -31,6 +31,7 @@ class Cliente(Usuario):
         self.carrito[llave] -= cantidad
         if self.carrito[llave] <= 0:
             del self.carrito[llave]
+
     def calcular_costo_carrito(self):
         """Suma precio x cantidad de todo lo que hay en el carrito."""
         total = 0.0
@@ -44,6 +45,7 @@ class Cliente(Usuario):
         datos["direccion"] = self.direccion
         datos["carrito"] = self._productos_a_ids(self.carrito)
         return datos
+
     @classmethod
     def desde_diccionario(cls, datos, productos):
         """Crea un Cliente con lo guardado en JSON.
