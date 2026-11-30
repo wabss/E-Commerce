@@ -5,7 +5,7 @@ from modelos.cuenta_asociada import CuentaAsociada
 
 
 class Usuario(ABC):
-    """Clase base de Cliente y Vendedor. Es abstracta: nunca se crea sola."""
+    """Clase base de Cliente y Vendedor. Es abstracta"""
 
     def __init__(self, id_usuario, nombre_usuario, saldo=0.0):
         self.id = id_usuario
