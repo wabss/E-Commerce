@@ -1,12 +1,42 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/indexStyles.css') }}">
-    <title>Hola</title>
+    <title>E-Commerce</title>
 </head>
 <body>
-    <h1>Inicial</h1>
+    <main class="container">
+        <header>
+            <h1>E-Commerce</h1>
+            <p>Selecciona los productos que deseas comprar</p>
+        </header>
+        <form method="POST" action="{{ url_for('comprar_productos') }}">
+            <section class="productos">
+                {% for producto, cantidad in stock.items() %}
+                    <article class="producto">
+                        <h2>{{ producto }}</h2>
+                        <p class="disponible">
+                            Disponibles: <strong>{{ cantidad }}</strong>
+                        </p>
+                        <label for="Cantidad_{{ producto }}">
+                            Cantidad a comprar
+                        </label>
+                        <input
+                            type="number"
+                            id="Cantidad_{{ producto }}"
+                            name="Cantidad_{{ producto }}"
+                            min="0"
+                            max="{{ cantidad }}"
+                            value="0"
+                            required
+                        >
+                    </article>
+                {% endfor %}
+            </section>
+            <button type="submit">Realizar pedido</button>
+        </form>
+    </main>
 </body>
 </html>
