@@ -7,7 +7,8 @@ def main():
 
     @app.route("/")
     def raiz():
-        return render_template("index.html")
+        stock = {"Cafe":3, "Leche":20, "Cocaina":2, "Azucar":8, "Esclavos":100}
+        return render_template("index.html", stock=stock)
 
     app.run(debug=True)
 

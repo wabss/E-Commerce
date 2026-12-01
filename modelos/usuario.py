@@ -10,7 +10,6 @@ class Usuario(ABC):
     def __init__(self, id_usuario, nombre_usuario, saldo=0.0):
         self.id = id_usuario
         self.nombre_usuario = nombre_usuario
-       
         self.cuenta = CuentaAsociada(saldo)
 
     @abstractmethod
@@ -24,8 +23,6 @@ class Usuario(ABC):
             "nombre_usuario": self.nombre_usuario,
             "cuenta": {"saldo": self.cuenta.saldo},
         }
-
-
 
     @staticmethod
     def _buscar_producto(diccionario, producto):
@@ -48,5 +45,4 @@ class Usuario(ABC):
             if producto is not None:  
                 resultado[producto] = cantidad
         return resultado
-
-    
+      
