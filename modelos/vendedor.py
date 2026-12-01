@@ -1,11 +1,12 @@
 """Modulo de la clase Vendedor"""
 from modelos.usuario import Usuario
+from modelos.producto import Producto
 
 class Vendedor(Usuario):
     """Usuario que vende: tiene un stock de productos."""
-    def __init__(self, id_usuario, nombre_usuario, saldo=0.0):
+    def __init__(self, id_usuario, nombre_usuario, saldo=0.0, stock={}):
         super().__init__(id_usuario, nombre_usuario, saldo)
-        self.stock = {}
+        self.stock = stock
 
     def rol(self):
         """Tipo de usuario."""
@@ -56,9 +57,17 @@ class Vendedor(Usuario):
         return datos
 
     @classmethod
-    def desde_diccionario(cls, datos, productos):
-        """Crea un Vendedor con lo guardado en JSON.
-        'productos' es la lista de Producto existentes (para armar el stock)."""
-        vendedor = cls(datos["id"], datos["nombre_usuario"], datos["cuenta"]["saldo"])
-        vendedor.stock = cls._ids_a_productos(datos.get("stock", {}), productos)
+    def desde_diccionario(cls, datos):
+        """Crea un Vendedor con la información almacenada en JSON."""
+        vendedor = cls(
+            datos["id"],
+            datos["nombre_usuario"],
+            datos["cuenta"]["saldo"]
+        )
+
+        vendedor.stock = [
+            Producto.desde_diccionario(producto)
+            for producto in datos.get("stock", [])
+        ]
+
         return vendedor

@@ -12,7 +12,7 @@
             <h1>E-Commerce</h1>
             <p>Selecciona los productos que deseas comprar</p>
         </header>
-        <form method="POST">
+        <form method="POST" action="{{ url_for('comprar_productos') }}">
             <section class="productos">
                 {% for producto, cantidad in stock.items() %}
                     <article class="producto">

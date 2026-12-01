@@ -6,7 +6,6 @@ from modelos.cuenta_asociada import CuentaAsociada
 
 class Usuario(ABC):
     """Clase base de Cliente y Vendedor. Es abstracta"""
-
     def __init__(self, id_usuario, nombre_usuario, saldo=0.0):
         self.id = id_usuario
         self.nombre_usuario = nombre_usuario
@@ -31,10 +30,12 @@ class Usuario(ABC):
             if llave.id == producto.id:
                 return llave
         return None
+
     @staticmethod
     def _productos_a_ids(diccionario):
         """{Producto: cantidad} -> {"id": cantidad}  (para guardar en JSON)."""
         return {str(producto.id): cantidad for producto, cantidad in diccionario.items()}
+
     @staticmethod
     def _ids_a_productos(guardado, productos):
         """{"id": cantidad} -> {Producto: cantidad}  (para leer del JSON)."""
@@ -45,4 +46,6 @@ class Usuario(ABC):
             if producto is not None:  
                 resultado[producto] = cantidad
         return resultado
-      
+
+    def __eq__(self, other):
+        return self.id == other.id
