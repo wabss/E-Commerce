@@ -1,0 +1,35 @@
+[
+    {
+        "id": 1,
+        "nombre_usuario": "pedro_tech",
+        "cuenta": {
+            "saldo": 500000.0
+        },
+        "stock": {
+            "1": 15,
+            "2": 40,
+            "3": 8
+        }
+    },
+    {
+        "id": 2,
+        "nombre_usuario": "sofia_cafe",
+        "cuenta": {
+            "saldo": 120000.0
+        },
+        "stock": {
+            "4": 60,
+            "6": 25
+        }
+    },
+    {
+        "id": 3,
+        "nombre_usuario": "andres_moda",
+        "cuenta": {
+            "saldo": 80000.0
+        },
+        "stock": {
+            "5": 30
+        }
+    }
+]

@@ -1,0 +1,34 @@
+[
+    {
+        "id": 1,
+        "nombre_usuario": "laura_gomez",
+        "cuenta": {
+            "saldo": 250000.0
+        },
+        "direccion": "Calle 45 #12-30, Bogotá",
+        "carrito": {
+            "1": 1,
+            "4": 2
+        }
+    },
+    {
+        "id": 2,
+        "nombre_usuario": "carlos_perez",
+        "cuenta": {
+            "saldo": 100000.0
+        },
+        "direccion": "Carrera 7 #80-15, Bogotá",
+        "carrito": {
+            "2": 1
+        }
+    },
+    {
+        "id": 3,
+        "nombre_usuario": "ana_martinez",
+        "cuenta": {
+            "saldo": 50000.0
+        },
+        "direccion": "Avenida 68 #24-10, Bogotá",
+        "carrito": {}
+    }
+]

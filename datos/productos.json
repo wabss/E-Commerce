@@ -1,0 +1,32 @@
+[
+    {
+        "id": 1,
+        "nombre": "Audífonos inalámbricos",
+        "precio": 89900.0
+    },
+    {
+        "id": 2,
+        "nombre": "Mouse óptico",
+        "precio": 35000.0
+    },
+    {
+        "id": 3,
+        "nombre": "Teclado mecánico",
+        "precio": 180000.0
+    },
+    {
+        "id": 4,
+        "nombre": "Café especial 500 g",
+        "precio": 28000.0
+    },
+    {
+        "id": 5,
+        "nombre": "Camiseta estampada",
+        "precio": 45000.0
+    },
+    {
+        "id": 6,
+        "nombre": "Termo de acero 750 ml",
+        "precio": 52000.0
+    }
+]
