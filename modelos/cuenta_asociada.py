@@ -1,7 +1,9 @@
 """Modulo de la clase CuentaAsociada"""
 
+
 class CuentaAsociada:
     """Cuenta de dinero que pertenece a un Usuario (composicion)."""
+
     def __init__(self, saldo=0.0):
         self.saldo = float(saldo)
 

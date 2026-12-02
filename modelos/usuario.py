@@ -6,9 +6,11 @@ from modelos.cuenta_asociada import CuentaAsociada
 
 class Usuario(ABC):
     """Clase base de Cliente y Vendedor. Es abstracta"""
+
     def __init__(self, id_usuario, nombre_usuario, saldo=0.0):
         self.id = id_usuario
         self.nombre_usuario = nombre_usuario
+        # Composicion: la cuenta nace con el usuario y muere con el
         self.cuenta = CuentaAsociada(saldo)
 
     @abstractmethod
@@ -22,6 +24,8 @@ class Usuario(ABC):
             "nombre_usuario": self.nombre_usuario,
             "cuenta": {"saldo": self.cuenta.saldo},
         }
+
+    # ---- Ayudantes para los diccionarios {Producto: cantidad} ----
 
     @staticmethod
     def _buscar_producto(diccionario, producto):
@@ -43,9 +47,6 @@ class Usuario(ABC):
         resultado = {}
         for id_texto, cantidad in guardado.items():
             producto = por_id.get(int(id_texto))
-            if producto is not None:  
+            if producto is not None:  # Si el producto fue borrado, se ignora
                 resultado[producto] = cantidad
         return resultado
-
-    def __eq__(self, other):
-        return self.id == other.id
