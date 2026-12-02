@@ -14,12 +14,11 @@ class ProductoControlador:
 
     def __init__(self, app):
         app.add_url_rule("/productos", "productos", self.listar)
-        app.add_url_rule("/productos/guardar", "productos_guardar", self.guardar,
-                         methods=["POST"])
+        app.add_url_rule("/productos/guardar", "productos_guardar", self.guardar, methods=["POST"])
         app.add_url_rule("/productos/borrar/<int:id_producto>", "productos_borrar",
-                         self.borrar, methods=["POST"])
+            self.borrar, methods=["POST"])
 
-    def listar(self):
+    def listar(self) -> str:
         """LISTAR: muestra la tabla. Si llega ?editar=3, llena el formulario con el 3."""
         productos = cargar(ARCHIVO, Producto)
         id_editar = request.args.get("editar", type=int)
@@ -40,7 +39,7 @@ class ProductoControlador:
         guardar(ARCHIVO, productos)
         return redirect("/productos")
 
-    def borrar(self, id_producto):
+    def borrar(self, id_producto: int):
         """BORRAR: guarda todos los productos menos ese."""
         productos = [p for p in cargar(ARCHIVO, Producto) if p.id != id_producto]
         guardar(ARCHIVO, productos)

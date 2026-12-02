@@ -7,11 +7,9 @@ from modelos.persistencia import cargar, guardar
 
 ARCHIVO = "vendedores.json"
 
-
 def cargar_vendedores():
     """Los vendedores necesitan los productos para armar su stock."""
     return cargar(ARCHIVO, Vendedor, cargar("productos.json", Producto))
-
 
 class VendedorControlador:
     """CRUD de vendedores: crear, listar, editar y borrar."""
@@ -19,11 +17,11 @@ class VendedorControlador:
     def __init__(self, app):
         app.add_url_rule("/vendedores", "vendedores", self.listar)
         app.add_url_rule("/vendedores/guardar", "vendedores_guardar", self.guardar,
-                         methods=["POST"])
+            methods=["POST"])
         app.add_url_rule("/vendedores/borrar/<int:id_vendedor>", "vendedores_borrar",
-                         self.borrar, methods=["POST"])
+            self.borrar, methods=["POST"])
 
-    def listar(self):
+    def listar(self) -> str:
         """LISTAR: muestra la tabla. Si llega ?editar=3, llena el formulario con el 3."""
         vendedores = cargar_vendedores()
         id_editar = request.args.get("editar", type=int)
@@ -45,7 +43,7 @@ class VendedorControlador:
         guardar(ARCHIVO, vendedores)
         return redirect("/vendedores")
 
-    def borrar(self, id_vendedor):
+    def borrar(self, id_vendedor: int):
         """BORRAR: guarda todos los vendedores menos ese."""
         guardar(ARCHIVO, [v for v in cargar_vendedores() if v.id != id_vendedor])
         return redirect("/vendedores")

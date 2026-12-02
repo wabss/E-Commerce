@@ -18,12 +18,10 @@ class ClienteControlador:
 
     def __init__(self, app):
         app.add_url_rule("/clientes", "clientes", self.listar)
-        app.add_url_rule("/clientes/guardar", "clientes_guardar", self.guardar,
-                         methods=["POST"])
-        app.add_url_rule("/clientes/borrar/<int:id_cliente>", "clientes_borrar",
-                         self.borrar, methods=["POST"])
+        app.add_url_rule("/clientes/guardar", "clientes_guardar", self.guardar, methods=["POST"])
+        app.add_url_rule("/clientes/borrar/<int:id_cliente>", "clientes_borrar", self.borrar, methods=["POST"])
 
-    def listar(self):
+    def listar(self) -> str:
         """LISTAR: muestra la tabla. Si llega ?editar=3, llena el formulario con el 3."""
         clientes = cargar_clientes()
         id_editar = request.args.get("editar", type=int)
@@ -42,11 +40,11 @@ class ClienteControlador:
         else:
             nuevo_id = max((c.id for c in clientes), default=0) + 1
             clientes.append(Cliente(nuevo_id, request.form["nombre_usuario"],
-                                    request.form["direccion"], request.form["saldo"]))
+                request.form["direccion"], request.form["saldo"]))
         guardar(ARCHIVO, clientes)
         return redirect("/clientes")
 
-    def borrar(self, id_cliente):
+    def borrar(self, id_cliente: int):
         """BORRAR: guarda todos los clientes menos ese."""
         guardar(ARCHIVO, [c for c in cargar_clientes() if c.id != id_cliente])
         return redirect("/clientes")

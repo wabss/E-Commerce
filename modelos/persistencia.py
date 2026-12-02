@@ -1,19 +1,18 @@
 """Modulo de persistencia: guarda y carga objetos en archivos JSON (carpeta datos/)"""
+
 import json
 import os
 
 CARPETA = "datos"
 
-
-def guardar(nombre_archivo, objetos):
+def guardar(nombre_archivo: str, objetos: list) -> None:
     """Guarda una lista de objetos en datos/<nombre_archivo>."""
     os.makedirs(CARPETA, exist_ok=True)
     with open(os.path.join(CARPETA, nombre_archivo), "w", encoding="utf-8") as archivo:
         json.dump([objeto.a_diccionario() for objeto in objetos], archivo,
-                  indent=4, ensure_ascii=False)
+            indent=4, ensure_ascii=False)
 
-
-def cargar(nombre_archivo, clase, productos=None):
+def cargar(nombre_archivo: str, clase, productos=None) -> list:
     """Lee datos/<nombre_archivo> y devuelve una lista de objetos de esa clase.
     Clientes y Vendedores necesitan la lista de productos para armar carrito/stock."""
     ruta = os.path.join(CARPETA, nombre_archivo)
