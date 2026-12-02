@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="tarjeta titulo">
+    <h1>Productos</h1>
+</div>
+
+<form class="tarjeta" method="POST" action="/productos/guardar">
+    <h2>{{ "Editar producto" if editando else "Nuevo producto" }}</h2>
+    <input type="hidden" name="id" value="{{ editando.id if editando else '' }}">
+
+    <label for="nombre">Nombre</label>
+    <input id="nombre" type="text" name="nombre" required
+           value="{{ editando.nombre if editando else '' }}">
+
+    <label for="precio">Precio</label>
+    <input id="precio" type="number" name="precio" min="0" required
+           value="{{ editando.precio|int if editando else '' }}">
+
+    <button class="boton">Guardar</button>
+    {% if editando %}<a class="cancelar" href="/productos">Cancelar</a>{% endif %}
+</form>
+
+<div class="tarjeta lista">
+    <h2>Lista de productos</h2>
+    {% if productos %}
+    <table>
+        <tr><th>ID</th><th>Nombre</th><th>Precio</th><th></th></tr>
+        {% for p in productos %}
+        <tr>
+            <td>{{ p.id }}</td>
+            <td>{{ p.nombre }}</td>
+            <td>${{ p.precio|int }}</td>
+            <td class="acciones">
+                <a href="/productos?editar={{ p.id }}">Editar</a>
+                <form method="POST" action="/productos/borrar/{{ p.id }}"
+                      onsubmit="return confirm('¿Borrar este producto?')">
+                    <button class="borrar">Borrar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="gris">No hay productos.</p>
+    {% endif %}
+</div>
+
+<a class="volver" href="/">Volver</a>
+{% endblock %}

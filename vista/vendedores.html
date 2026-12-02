@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+<div class="tarjeta titulo">
+    <h1>Vendedores</h1>
+</div>
+
+<form class="tarjeta" method="POST" action="/vendedores/guardar">
+    <h2>{{ "Editar vendedor" if editando else "Nuevo vendedor" }}</h2>
+    <input type="hidden" name="id" value="{{ editando.id if editando else '' }}">
+
+    <label for="nombre_usuario">Nombre de usuario</label>
+    <input id="nombre_usuario" type="text" name="nombre_usuario" required
+           value="{{ editando.nombre_usuario if editando else '' }}">
+
+    <label for="saldo">Saldo</label>
+    <input id="saldo" type="number" name="saldo" min="0" required
+           value="{{ editando.cuenta.saldo|int if editando else '' }}">
+
+    <button class="boton">Guardar</button>
+    {% if editando %}<a class="cancelar" href="/vendedores">Cancelar</a>{% endif %}
+</form>
+
+<div class="tarjeta lista">
+    <h2>Lista de vendedores</h2>
+    {% if vendedores %}
+    <table>
+        <tr><th>ID</th><th>Usuario</th><th>Saldo</th><th>Stock</th><th></th></tr>
+        {% for v in vendedores %}
+        <tr>
+            <td>{{ v.id }}</td>
+            <td>{{ v.nombre_usuario }}</td>
+            <td>${{ v.cuenta.saldo|int }}</td>
+            <td>
+                {% if v.stock %}
+                    {% for producto, cantidad in v.stock.items() %}
+                        {{ producto.nombre }}: {{ cantidad }}<br>
+                    {% endfor %}
+                {% else %}
+                    <span class="gris">sin productos</span>
+                {% endif %}
+            </td>
+            <td class="acciones">
+                <a href="/vendedores?editar={{ v.id }}">Editar</a>
+                <form method="POST" action="/vendedores/borrar/{{ v.id }}"
+                      onsubmit="return confirm('¿Borrar este vendedor?')">
+                    <button class="borrar">Borrar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p class="gris">No hay vendedores.</p>
+    {% endif %}
+</div>
+
+<a class="volver" href="/">Volver</a>
+{% endblock %}

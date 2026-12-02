@@ -1,0 +1,133 @@
+/* estilos de la tienda */
+
+body {
+    margin: 0;
+    background: #e8f0fe;
+    font-family: Arial, sans-serif;
+    color: #202124;
+}
+
+.contenedor {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 24px 12px;
+}
+
+/* cada bloque blanco */
+.tarjeta {
+    background: white;
+    border: 1px solid #dadce0;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin-bottom: 12px;
+}
+
+/* la primera tarjeta tiene la franja de color */
+.titulo {
+    border-top: 10px solid #1a73e8;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: normal;
+}
+
+h2 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    font-weight: normal;
+}
+
+label {
+    display: block;
+    margin: 16px 0 4px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px 0;
+    border: none;
+    border-bottom: 1px solid #bdc1c6;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-bottom: 2px solid #1a73e8;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 24px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.cancelar {
+    margin-left: 12px;
+    color: #5f6368;
+}
+
+/* botones del inicio, uno debajo del otro */
+.menu .boton {
+    display: block;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+/* tabla */
+.lista {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
+}
+
+.acciones {
+    white-space: nowrap;
+}
+
+.acciones a {
+    color: #1a73e8;
+    margin-right: 8px;
+}
+
+.acciones form {
+    display: inline;
+}
+
+.borrar {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #d93025;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.gris {
+    color: #80868b;
+}
+
+.volver {
+    color: #1a73e8;
+}
